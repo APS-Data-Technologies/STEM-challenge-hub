@@ -1,0 +1,265 @@
+/* ==========================================================================
+   STEM Challenge Hub — Design tokens v3 (tokens_v3.css)
+   Source: Figma file "STEM Challenge Hub v2 (matches build)"
+     • Variable collections "Build tokens" (colors) and "Spacing & radius"
+     • Text styles on the "v2 Style Guide" page
+     • Feedback colors used by the v2 prototype (daily answer result, saved line)
+   Read from Figma on Nov 27, 2026 (final release check). This file replaces
+   nothing: tokens.css (v1) and tokens_v2.css stay as they are.
+   New in v3: checkbox tokens (Publish now) and My Journey result colors.
+   Updated Nov 28, 2026: student challenge tabs (All challenges / Ready to
+   explore / Answers shared) and the empty-tab message, read from the
+   Figma component "Student tab" (39:152) and the Grade 3rd Math page.
+
+   How to use (React + Vite):
+     1. Copy to src/styles/tokens_v3.css
+     2. In src/main.jsx:  import './styles/tokens_v3.css';
+     3. Use variables, never hard-coded values:  color: var(--color-ink);
+   Font (Inter) in index.html:
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------
+     1. Color — Figma "Build tokens" collection (names match 1:1)
+     ------------------------------------------------------------------ */
+  --color-ink:             #0F172A; /* headings + body text */
+  --color-muted:           #475569; /* secondary text */
+  --color-primary:         #2451D4; /* links, focus, selected states */
+  --color-primary-dark:    #1E40AF; /* hover / pressed */
+  --color-gradient-start:  #315BDC;
+  --color-gradient-end:    #6545CF;
+  --color-line:            #E2E8F0; /* dividers, card borders */
+  --color-input-border:    #D1D9E8;
+  --color-input-bg:        #FCFDFF;
+  --color-page-bg:         #F8FAFF;
+  --color-surface:         #FFFFFF; /* cards, dialogs */
+  --color-blue-tint:       #EFF4FF; /* selected nav item, info panels */
+  --color-eyebrow:         #5366BC; /* small uppercase labels */
+  --color-hint-text:       #58667E; /* placeholders, helper text */
+  --color-coral:           #F17862; /* K-5 accent, class-card top border */
+  --color-sunshine:        #FACC15; /* stars, highlights */
+  --color-chip-green-bg:   #E4FAED;
+  --color-chip-green-text: #17653E;
+  --color-danger:          #B4493A; /* delete buttons, error text */
+
+  /* Primary gradient (primary buttons, selected role toggle, class banner) */
+  --gradient-primary: linear-gradient(105deg, var(--color-gradient-start), var(--color-gradient-end));
+
+  /* ------------------------------------------------------------------
+     2. Color — feedback (used by the v2 prototype)
+     ------------------------------------------------------------------ */
+  --color-success:         #166534; /* "Correct!", "Answer saved · Correct!" */
+  --color-success-bg:      #DBF7E6; /* correct badge circle */
+  --color-warning:         #C2410C; /* "Not correct. Ask your teacher for help." (orange, never red) */
+  --color-warning-bg:      #FFEDD6; /* "?" badge circle on the wrong-answer pop-up */
+  --color-placeholder:     #94A3B8; /* unfilled field text (turns --color-ink when filled) */
+
+  /* ------------------------------------------------------------------
+     New in v3 — checkbox ("Publish now") and My Journey result colors
+     ------------------------------------------------------------------ */
+  --checkbox-size:              18px;
+  --checkbox-radius:            4px;
+  --checkbox-border:            #64748B; /* unticked */
+  --checkbox-bg:                #FFFFFF; /* unticked */
+  --checkbox-checked-bg:        var(--color-primary);
+  --checkbox-checked-border:    var(--color-primary);
+  --checkbox-tick:              #FFFFFF;
+  --journey-result-correct:     var(--color-success);     /* "Correct" (green) */
+  --journey-result-incorrect:   var(--color-warning);     /* "Incorrect" (orange, never red) */
+  --journey-result-not-started: #59617F;                  /* "Not started" (grey) */
+  --color-backdrop:        rgba(15, 23, 42, 0.45); /* dim behind pop-ups */
+
+  /* ------------------------------------------------------------------
+     3. Typography — Figma text styles (v2 Style Guide)
+     Note: the build uses Trebuchet MS for headings (system font). Figma shows
+     headings in Inter because Trebuchet MS is not available in Figma.
+     ------------------------------------------------------------------ */
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: "Trebuchet MS", "Inter", system-ui, sans-serif;
+  --font-dyslexia: Verdana, "Inter", sans-serif; /* Dyslexia-Friendly display mode */
+
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+  --font-size-h1:       2rem;      /* 32 — Heading/H1 hero */
+  --font-size-h2-card:  1.8125rem; /* 29 — Heading/H2 card title */
+  --font-size-h2:       1.5rem;    /* 24 — Heading/H2 section */
+  --font-size-body:     1rem;      /* 16 — Body/Regular */
+  --font-size-small:    0.8125rem; /* 13 — Body/Small, Control/Input */
+  --font-size-button:   0.8rem;    /* 12.8 — Control/Button */
+  --font-size-label:    0.75rem;   /* 12 — Label/Field */
+  --font-size-caption:  0.6875rem; /* 11 — Caption */
+  --font-size-eyebrow:  0.65625rem;/* 10.5 — Label/Eyebrow */
+  --font-size-chip:     0.65rem;   /* 10.4 — Label/Chip */
+
+  --line-height-heading: 1.2;
+  --line-height-h2:      1.25;
+  --line-height-body:    1.5;
+  --line-height-small:   1.4;
+  --line-height-caption: 1.3;
+
+  --text-h1:      var(--font-weight-extrabold) var(--font-size-h1)/var(--line-height-heading) var(--font-heading);
+  --text-h2-card: var(--font-weight-extrabold) var(--font-size-h2-card)/var(--line-height-heading) var(--font-heading);
+  --text-h2:      var(--font-weight-extrabold) var(--font-size-h2)/var(--line-height-h2) var(--font-heading);
+  --text-eyebrow: var(--font-weight-extrabold) var(--font-size-eyebrow)/var(--line-height-heading) var(--font-body);
+  --text-body:    var(--font-weight-regular) var(--font-size-body)/var(--line-height-body) var(--font-body);
+  --text-small:   var(--font-weight-medium) var(--font-size-small)/var(--line-height-small) var(--font-body);
+  --text-button:  var(--font-weight-bold) var(--font-size-button)/var(--line-height-heading) var(--font-body);
+  --text-input:   var(--font-weight-semibold) var(--font-size-small)/var(--line-height-heading) var(--font-body);
+  --text-label:   var(--font-weight-bold) var(--font-size-label)/var(--line-height-heading) var(--font-body);
+  --text-chip:    var(--font-weight-bold) var(--font-size-chip)/var(--line-height-heading) var(--font-body);
+  --text-caption: var(--font-weight-medium) var(--font-size-caption)/var(--line-height-caption) var(--font-body);
+
+  --letter-spacing-eyebrow: 0.08em;
+  --letter-spacing-dyslexia: 0.56px;
+  --line-height-dyslexia: 1.7;
+
+  /* ------------------------------------------------------------------
+     4. Spacing & radius — Figma "Spacing & radius" collection + 4px scale
+     ------------------------------------------------------------------ */
+  --radius-card:    30px;  /* radius/card (hero + large cards) */
+  --radius-control: 10px;  /* radius/control (buttons, inputs) */
+  --radius-pill:    999px; /* radius/pill (chips, badges) */
+  --radius-md:      12px;  /* small cards, list rows, icon tiles (observed in frames) */
+  --radius-lg:      16px;  /* dialogs, question cards */
+  --radius-xl:      20px;  /* result pop-up */
+
+  --space-page: 24px;      /* space/page */
+  --space-card: 34px;      /* space/card (laptop card padding) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ------------------------------------------------------------------
+     5. Elevation
+     ------------------------------------------------------------------ */
+  --shadow-card:   0 6px 18px rgba(15, 23, 42, 0.08); /* approximate, not a Figma style (file has no effect styles) */
+  --shadow-dialog: 0 12px 32px rgba(15, 23, 42, 0.18); /* daily result pop-up */
+
+  /* ------------------------------------------------------------------
+     6. Layout — the three Figma frame sizes
+     ------------------------------------------------------------------ */
+  --frame-phone:  375px;   /* Phone frames 375 × 812 */
+  --frame-tablet: 768px;   /* Tablet frames 768 × 1024 */
+  --frame-laptop: 1440px;  /* Laptop frames 1440 × 900 */
+  --sidebar-width: 248px;  /* laptop left sidebar */
+  --topbar-height: 67px;
+  --content-max:  1100px;  /* laptop main column */
+  --gutter-phone: 16px;
+  --gutter-tablet: 24px;
+  --dialog-width-laptop: 900px; /* two-column forms (challenge, daily plan) */
+  --dialog-width-tablet: 720px;
+  --result-popup-width: 380px;  /* daily answer result pop-up */
+
+  /* ------------------------------------------------------------------
+     7. Focus, motion, layers
+     ------------------------------------------------------------------ */
+  --focus-ring: 0 0 0 3px rgba(36, 81, 212, 0.45);
+  --transition-base: 200ms ease-out; /* matches prototype dissolve */
+  --z-topbar: 100;
+  --z-overlay: 900;
+  --z-dialog: 1000;
+
+  /* ------------------------------------------------------------------
+     8. Component tokens
+     ------------------------------------------------------------------ */
+  --button-radius: var(--radius-control);
+  --button-primary-bg: var(--gradient-primary);
+  --button-primary-fg: #FFFFFF;
+  --button-secondary-bg: var(--color-surface);
+  --button-secondary-border: 1px solid var(--color-input-border);
+  --button-danger-fg: var(--color-danger);
+
+  --input-radius: var(--radius-control);
+  --input-bg: var(--color-input-bg);
+  --input-border: 1px solid var(--color-input-border);
+  --input-placeholder: var(--color-placeholder);
+
+  --card-bg: var(--color-surface);
+  --card-border: 1px solid var(--color-line);
+  --card-radius: var(--radius-lg);
+
+  --nav-active-bg: var(--color-blue-tint);
+  --chip-bg: var(--color-chip-green-bg);
+  --chip-fg: var(--color-chip-green-text);
+
+  --dialog-bg: var(--color-surface);
+  --dialog-radius: var(--radius-xl);
+  --dialog-shadow: var(--shadow-dialog);
+
+  /* Student challenge tabs (Figma component "Student tab", 39:152) */
+  --tab-height:          38px;
+  --tab-padding:         11px 14px;
+  --tab-radius:          var(--radius-pill);
+  --tab-gap:             var(--space-2);
+  --tab-font:            700 11.5px/1 var(--font-body);
+  --tab-fg:              var(--color-muted);  /* #475569, State=Default */
+  --tab-bg:              transparent;
+  --tab-border:          1px solid transparent;
+  --tab-active-fg:       #4338CA;             /* State=Active text */
+  --tab-active-bg:       #EDE9FE;             /* State=Active fill */
+  --tab-active-border:   1px solid #C4B5FD;   /* State=Active stroke */
+
+  /* Empty tab / empty list message */
+  --empty-state-font:    var(--font-weight-medium) 15px/1.4 var(--font-body);
+  --empty-state-fg:      #66738C;
+}
+
+/* Challenge tabs: role="tablist"; each tab is a button with aria-selected.
+   Label includes the live count, e.g. "Ready to explore (1)". */
+.challenge-tabs { display: flex; flex-wrap: wrap; gap: var(--tab-gap); }
+.challenge-tab {
+  height: var(--tab-height);
+  padding: var(--tab-padding);
+  border-radius: var(--tab-radius);
+  border: var(--tab-border);
+  background: var(--tab-bg);
+  color: var(--tab-fg);
+  font: var(--tab-font);
+  cursor: pointer;
+}
+.challenge-tab[aria-selected="true"] {
+  background: var(--tab-active-bg);
+  border: var(--tab-active-border);
+  color: var(--tab-active-fg);
+}
+.empty-state { font: var(--empty-state-font); color: var(--empty-state-fg); }
+
+/* Color-Blind Friendly display mode (data-display-mode="color-blind"):
+   the Style Guide only requires that feedback never relies on color alone,
+   so correct / wrong states always show text plus an icon (check / "?").
+   No color overrides are defined in Figma for this mode. */
+
+/* Dyslexia-Friendly display mode */
+[data-display-mode="dyslexia"] body {
+  font-family: var(--font-dyslexia);
+  letter-spacing: var(--letter-spacing-dyslexia);
+  line-height: var(--line-height-dyslexia);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; }
+body {
+  margin: 0;
+  font: var(--text-body);
+  color: var(--color-ink);
+  background: var(--color-page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-control); }
+@media (prefers-reduced-motion: reduce) { :root { --transition-base: 0ms; } }
+
+/* Page shell: sidebar on laptop, top band on tablet / phone (matches Figma) */
+.page { padding: var(--gutter-phone); }
+@media (min-width: 768px)  { .page { padding: var(--gutter-tablet); } }
+@media (min-width: 1200px) { .page { padding: var(--space-8); max-width: var(--content-max); } }
