@@ -1,0 +1,17 @@
+ID,Area,Steps,Expected result
+SEC-1,Security,"Sign in as a student in Class 1. Try to read Class 2's challenges, answers, and students",No data returned
+SEC-2,Security,"As a student, try to read challenge_keys",No access
+SEC-3,Security,"As a student, try to insert an answer_attempts or challenge_feedback row for another student",Rejected
+SEC-4,Security,"As a teacher, try to read or change another teacher's class",No data returned
+DP-1,Daily programs,"Teacher creates a program, plans difficulty totals, adds questions, and publishes","Program saved and visible to enrolled students"
+DP-2,Daily programs,Student opens a program before Day 2 time,Day 2 questions are not shown
+DP-3,Daily programs,Student answers a question on an unlocked day,Answer saved and streak updated
+DP-4,Daily programs,Teacher edits questions after a student has answered,Edit blocked
+DP-5,Daily programs,Student views the program header,Shows the program length only (not unlocked days)
+CH-1,Challenges,Teacher creates a multiple-choice challenge with 2-6 unique choices,Saved. Duplicate or missing choices are rejected
+CH-2,Challenges,Student submits a multiple-choice answer,Correct/incorrect shown immediately
+CH-3,Challenges,Student submits a short answer,Saved as pending. Result shown only after teacher review
+CH-4,Challenges,Teacher evaluates a short answer,Student sees the result
+CL-1,Classes,Student enters a wrong join code,Error shown
+CL-2,Classes,Student joins the same class twice,No duplicate enrollment
+AU-1,Accounts,"Sign up, sign in, sign out, and switch account type",Correct screens for each role
