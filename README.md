@@ -238,10 +238,10 @@ The QA & Release Lead keeps the test checklist in `/docs` (feature, steps, expec
 | Role | Name | Owns |
 |------|------|------|
 | Project Manager (Scrum Lead) | _TBD_ | Asana board, weekly check-ins, scope and demo |
-| UX/UI Designer | _TBD_ | User research, Figma wireframes and prototype, accessibility |
-| Frontend Developer | _TBD_ | React screens and responsive layout |
-| Backend & Data Developer | _TBD_ | Database, sign-in, security rules, seed data |
-| QA & Release Lead | _TBD_ | Testing, GitHub repo, Vercel deploys, README |
+| UX/UI Designer | _Kinjal_ | User research, Figma wireframes and prototype, accessibility |
+| Frontend Developer | _Arun Babu Mandaloju_ | React screens and responsive layout |
+| Backend & Data Developer | _Asima_ | Database, sign-in, security rules, seed data |
+| QA & Release Lead | _Ojaswi Cheekati_ | Testing, GitHub repo, Vercel deploys, README |
 
 ---
 
