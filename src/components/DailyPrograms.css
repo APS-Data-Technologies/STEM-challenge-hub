@@ -47,8 +47,47 @@
   font-size: 0.9rem;
 }
 
-.daily-program-select {
-  max-width: 32rem;
+.daily-program-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.daily-program-tabs button {
+  min-height: 2.5rem;
+  max-width: 100%;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: #475569;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.daily-program-tabs button:hover:not(.is-selected) {
+  border-color: #e0e7ff;
+  background: #f5f3ff;
+  color: #4338ca;
+}
+
+.daily-program-tabs button.is-selected {
+  border-color: #c4b5fd;
+  background: #ede9fe;
+  color: #4338ca;
+}
+
+.daily-program-tabs button:focus-visible {
+  outline: 2px solid #4338ca;
+  outline-offset: 2px;
 }
 
 .daily-program-panel,
@@ -77,6 +116,36 @@
   margin: 0.75rem 0;
   background: var(--blue-tint);
   border-color: rgba(63, 91, 255, 0.2);
+}
+
+.daily-program-panel .choice-list {
+  gap: 0.55rem;
+}
+
+.daily-program-panel .choice-option {
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.9rem;
+  margin: 0;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.daily-program-panel .choice-option span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.daily-program-panel .choice-option input {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  margin: 0;
 }
 
 .daily-program-actions {

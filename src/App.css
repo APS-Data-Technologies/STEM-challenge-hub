@@ -3584,6 +3584,19 @@ body {
   margin-bottom: 1.7rem;
 }
 
+.workspace-nav.student-workspace-nav {
+  display: grid;
+  overflow-x: visible;
+  width: auto;
+  flex-wrap: nowrap;
+  margin: 0 0 0.65rem;
+}
+
+.workspace-nav.student-workspace-nav .workspace-nav-item {
+  width: 100%;
+  flex: none;
+}
+
 .workspace-nav-item {
   display: flex;
   min-height: 2.55rem;

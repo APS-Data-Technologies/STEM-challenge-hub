@@ -1395,7 +1395,7 @@ function App() {
             {isTeacher ? 'TEACHER WORKSPACE' : 'STUDENT WORKSPACE'}
           </p>
           {(!isTeacher || (teacherGradeBand && !showAllClasses)) ? (
-            <nav className="workspace-nav" aria-label="Workspace navigation">
+            <nav className={isTeacher ? 'workspace-nav' : 'workspace-nav student-workspace-nav'} aria-label="Workspace navigation">
               <button
                 aria-current={isTeacher ? teacherView === 'challenges' ? 'page' : undefined : !studentDailyView ? 'page' : undefined}
                 className={`workspace-nav-item${(isTeacher ? teacherView === 'challenges' : !studentDailyView) ? ' is-active' : ''}`}

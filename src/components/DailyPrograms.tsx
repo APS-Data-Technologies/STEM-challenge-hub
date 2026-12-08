@@ -402,6 +402,16 @@ export function DailyPrograms({
     }
   }
 
+  const selectProgram = (programId: string) => {
+    setSelectedId(programId)
+    setShowQuestionForm(false)
+    setEditingQuestion(null)
+    setShowProgramForm(false)
+    setFeedback({})
+    setDrafts({})
+    setError('')
+  }
+
   if (loading) return <p role="status">Loading daily programs...</p>
 
   return (
@@ -435,20 +445,18 @@ export function DailyPrograms({
         </div>
       ) : (
         <>
-          <label className="field-label daily-program-select">
-            Select a program
-            <select value={selectedId} onChange={(event) => {
-              setSelectedId(event.target.value)
-              setShowQuestionForm(false)
-              setEditingQuestion(null)
-              setShowProgramForm(false)
-              setFeedback({})
-              setDrafts({})
-              setError('')
-            }}>
-              {programs.map((program) => <option key={program.id} value={program.id}>{program.title}{isTeacher && !program.is_published ? ' (draft)' : ''}</option>)}
-            </select>
-          </label>
+          {programs.length ? (
+            <div className="daily-program-tabs" role="tablist" aria-label="Select a program">
+              {programs.map((program) => {
+                const isSelected = program.id === selectedId
+                return (
+                  <button key={program.id} type="button" role="tab" aria-selected={isSelected} className={isSelected ? 'is-selected' : undefined} onClick={() => selectProgram(program.id)}>
+                    {program.title}{isTeacher && !program.is_published ? ' (draft)' : ''}
+                  </button>
+                )
+              })}
+            </div>
+          ) : null}
           {selected ? (
             <div className="daily-program-panel">
               <header className="daily-program-heading">
