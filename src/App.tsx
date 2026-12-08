@@ -3279,11 +3279,13 @@ function ChallengeFeedbackViewer({
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => {
+              {rows.map((row, index) => {
                 const student = members.find((member) => member.id === row.student_id)
                 return (
-                  <tr key={row.student_id}>
-                    <th scope="row">{student?.display_name ?? 'Student'}</th>
+                  <tr key={row.student_id ?? `unlinked-${index}`}>
+                    <th scope="row">
+                      {student?.display_name ?? (row.student_id ? 'Student' : 'Unlinked response')}
+                    </th>
                     <td>{label(row.difficulty)}</td>
                     <td>{label(row.clarity)}</td>
                     <td>{label(row.enjoyment)}</td>
