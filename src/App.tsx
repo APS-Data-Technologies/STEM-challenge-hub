@@ -2769,6 +2769,7 @@ function ChallengeFeedback({
           {
             challenge_id: selectedChallengeId,
             student_id: studentId,
+            user_id: studentId,
             difficulty,
             clarity,
             enjoyment,
