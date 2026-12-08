@@ -667,7 +667,7 @@ function App() {
         const { data: challengeRows, error: challengeError } = await supabase
           .from('challenges')
           .select(
-            'id, class_id, title, prompt, subject, grade_band, answer_type, choices, is_published, program_day, level, created_at',
+            'id, class_id, title, prompt, subject, grade_band, answer_type, choices, is_published, feedback_enabled, program_day, level, created_at',
           )
           .eq('class_id', selectedClassId)
           .order('created_at', { ascending: false })
@@ -2790,7 +2790,9 @@ function ChallengeFeedback({
         onCancel()
       }, 2000)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred')
+      setError(
+        (err as { message?: string } | null)?.message || 'An error occurred',
+      )
     }
   }
 
