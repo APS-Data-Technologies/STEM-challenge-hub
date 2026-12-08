@@ -1830,6 +1830,7 @@ function App() {
         <ChallengeFeedback
           challenges={dashboard.challenges.filter((c) => c.is_published)}
           preselectedChallengeId={selectedFeedbackChallengeId}
+          studentId={user.id}
           supabase={supabase!}
           onCancel={() => {
             setShowChallengeFeedback(false)
@@ -2738,11 +2739,13 @@ function ClassManagement({
 function ChallengeFeedback({
   challenges,
   preselectedChallengeId,
+  studentId,
   supabase,
   onCancel,
 }: {
   challenges: Challenge[]
   preselectedChallengeId?: string | null
+  studentId: string
   supabase: SupabaseClient
   onCancel: () => void
 }) {
@@ -2760,16 +2763,19 @@ function ChallengeFeedback({
     event.preventDefault()
     setError('')
     try {
-      // Save feedback to Supabase
       const { error: submitError } = await supabase
         .from('challenge_feedback')
-        .upsert({
-          challenge_id: selectedChallengeId,
-          difficulty,
-          clarity,
-          enjoyment,
-          comment: feedbackText || null,
-        })
+        .upsert(
+          {
+            challenge_id: selectedChallengeId,
+            student_id: studentId,
+            difficulty,
+            clarity,
+            enjoyment,
+            comment: feedbackText || null,
+          },
+          { onConflict: 'challenge_id,student_id' },
+        )
 
       if (submitError) throw submitError
 
