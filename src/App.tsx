@@ -1757,6 +1757,10 @@ function App() {
                       [challengeId]: answer,
                     }))
                   }
+                  onOpenFeedback={(challengeId) => {
+                    setSelectedFeedbackChallengeId(challengeId)
+                    setShowChallengeFeedback(true)
+                  }}
                   onSubmit={submitAnswer}
                 />
               )}
@@ -1825,8 +1829,6 @@ function App() {
       {showChallengeFeedback && selectedClass && dashboard ? (
         <ChallengeFeedback
           challenges={dashboard.challenges.filter((c) => c.is_published)}
-          classRecord={selectedClass}
-          dashboard={dashboard}
           preselectedChallengeId={selectedFeedbackChallengeId}
           supabase={supabase!}
           onCancel={() => {
@@ -2134,12 +2136,14 @@ function StudentDashboard({
   answerDrafts,
   answerFeedback,
   onAnswerChange,
+  onOpenFeedback,
   onSubmit,
 }: {
   dashboard: DashboardData | null
   answerDrafts: Record<string, string>
   answerFeedback: Record<string, AnswerFeedback>
   onAnswerChange: (challengeId: string, answer: string) => void
+  onOpenFeedback: (challengeId: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>, challenge: Challenge) => void
 }) {
   const [filter, setFilter] = useState<'all' | 'todo' | 'done'>('all')
@@ -2344,14 +2348,11 @@ function StudentDashboard({
                 </div>
               ) : null}
             </form>
-            {challenge.feedback_enabled && !isTeacher ? (
+            {challenge.feedback_enabled ? (
               <div className="challenge-feedback-action">
                 <button
                   className="button button-secondary"
-                  onClick={() => {
-                    setSelectedFeedbackChallengeId(challenge.id)
-                    setShowChallengeFeedback(true)
-                  }}
+                  onClick={() => onOpenFeedback(challenge.id)}
                   type="button"
                 >
                   <span aria-hidden="true">💬</span> Send feedback
@@ -2736,15 +2737,11 @@ function ClassManagement({
 
 function ChallengeFeedback({
   challenges,
-  classRecord,
-  dashboard,
   preselectedChallengeId,
   supabase,
   onCancel,
 }: {
   challenges: Challenge[]
-  classRecord: ClassRecord
-  dashboard: Dashboard | null
   preselectedChallengeId?: string | null
   supabase: SupabaseClient
   onCancel: () => void
