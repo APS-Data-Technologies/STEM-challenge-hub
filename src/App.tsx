@@ -1734,6 +1734,7 @@ function App() {
                   key={selectedClass.id}
                   classRecord={selectedClass}
                   dashboard={currentDashboard}
+                  supabase={supabase!}
                   view={teacherView === 'daily' ? 'challenges' : teacherView}
                   onViewChange={setTeacherView}
                   onDelete={deleteChallenge}
@@ -1871,6 +1872,7 @@ function App() {
 function TeacherDashboard({
   classRecord,
   dashboard,
+  supabase,
   view,
   onViewChange,
   onDelete,
@@ -1881,6 +1883,7 @@ function TeacherDashboard({
 }: {
   classRecord: ClassRecord
   dashboard: DashboardData | null
+  supabase: SupabaseClient
   view: 'challenges' | 'progress'
   onViewChange: (view: 'challenges' | 'progress') => void
   onDelete: (challenge: Challenge) => void
@@ -1893,6 +1896,7 @@ function TeacherDashboard({
     'active' | 'drafts' | 'completed'
   >('active')
   const [query, setQuery] = useState('')
+  const [feedbackChallenge, setFeedbackChallenge] = useState<Challenge | null>(null)
   const challenges = dashboard?.challenges ?? []
   const submissions = dashboard?.submissions ?? []
   const completedChallenges = challenges.filter((challenge) => {
@@ -2060,6 +2064,12 @@ function TeacherDashboard({
                     >
                       Review answers
                     </button>
+                    <button
+                      className="text-button"
+                      onClick={() => setFeedbackChallenge(challenge)}
+                    >
+                      View feedback
+                    </button>
                     <span className="review-count">
                       {pendingCount} to review
                     </span>
@@ -2128,6 +2138,14 @@ function TeacherDashboard({
           submissions={submissions}
         />
       )}
+      {feedbackChallenge && dashboard ? (
+        <ChallengeFeedbackViewer
+          challenge={feedbackChallenge}
+          members={dashboard.members}
+          onClose={() => setFeedbackChallenge(null)}
+          supabase={supabase}
+        />
+      ) : null}
     </>
   )
 }
@@ -3166,6 +3184,116 @@ function AnswerViewer({
           {new Date(submission.submitted_at).toLocaleString()}
         </p>
         <blockquote>{submission.answer}</blockquote>
+        <footer className="modal-actions">
+          <button className="button button-primary" onClick={onClose}>
+            Close
+          </button>
+        </footer>
+      </section>
+    </div>
+  )
+}
+
+type FeedbackRow = {
+  student_id: string
+  difficulty: string | null
+  clarity: string | null
+  enjoyment: string | null
+  comment: string | null
+}
+
+function ChallengeFeedbackViewer({
+  challenge,
+  members,
+  onClose,
+  supabase,
+}: {
+  challenge: Challenge
+  members: Profile[]
+  onClose: () => void
+  supabase: SupabaseClient
+}) {
+  const [rows, setRows] = useState<FeedbackRow[] | null>(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let active = true
+    supabase
+      .from('challenge_feedback')
+      .select('student_id, difficulty, clarity, enjoyment, comment')
+      .eq('challenge_id', challenge.id)
+      .then(({ data, error: queryError }) => {
+        if (!active) return
+        if (queryError) {
+          setError(queryError.message)
+          return
+        }
+        setRows((data ?? []) as FeedbackRow[])
+      })
+    return () => {
+      active = false
+    }
+  }, [challenge.id, supabase])
+
+  const label = (value: string | null) =>
+    value ? value.charAt(0).toUpperCase() + value.slice(1) : '—'
+
+  return (
+    <div className="modal-backdrop" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) onClose()
+    }}>
+      <section
+        aria-labelledby="feedback-viewer-title"
+        aria-modal="true"
+        className="modal-card answer-viewer"
+        role="dialog"
+      >
+        <header className="modal-header">
+          <div>
+            <p className="eyebrow">STUDENT FEEDBACK</p>
+            <h2 id="feedback-viewer-title">{challenge.title}</h2>
+          </div>
+          <button
+            aria-label="Close dialog"
+            className="icon-button"
+            onClick={onClose}
+            type="button"
+          >
+            ×
+          </button>
+        </header>
+        {error ? <div className="form-error">{error}</div> : null}
+        {!error && rows === null ? <p>Loading feedback…</p> : null}
+        {rows && rows.length === 0 ? (
+          <p className="answer-author">No feedback yet for this challenge.</p>
+        ) : null}
+        {rows && rows.length > 0 ? (
+          <table className="progress-table">
+            <thead>
+              <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Difficulty</th>
+                <th scope="col">Clear?</th>
+                <th scope="col">Enjoyed?</th>
+                <th scope="col">Comment</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => {
+                const student = members.find((member) => member.id === row.student_id)
+                return (
+                  <tr key={row.student_id}>
+                    <th scope="row">{student?.display_name ?? 'Student'}</th>
+                    <td>{label(row.difficulty)}</td>
+                    <td>{label(row.clarity)}</td>
+                    <td>{label(row.enjoyment)}</td>
+                    <td>{row.comment || '—'}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        ) : null}
         <footer className="modal-actions">
           <button className="button button-primary" onClick={onClose}>
             Close
