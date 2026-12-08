@@ -2,7 +2,7 @@
 
 A comprehensive web-based educational platform for K-12 teachers and students to create, manage, and solve STEM (Science, Technology, Engineering, Mathematics) challenges with real-time feedback and progress tracking.
 
-**Live Demo**: [STEM Challenge Hub](http://localhost:5173/) | **Latest Build**: `dev-arun`
+**Live Demo**: [https://abm-lemon.vercel.app/](https://abm-lemon.vercel.app/) | **Latest Build**: `dev-arun`
 
 ---
 
