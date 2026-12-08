@@ -7,7 +7,11 @@ import type {
   GradeBand,
   Subject,
 } from '../lib/types'
-const gradeBands: GradeBand[] = ['K-2', '3-5', '6-8', '9-12']
+import {
+  getClassGradeLabel,
+  getClassSubject,
+  getGradeBandForClass,
+} from '../lib/classDetails'
 
 export function ChallengeForm({
   challenge,
@@ -24,26 +28,11 @@ export function ChallengeForm({
   onSaved: () => void
   supabase: SupabaseClient
 }) {
-  // Helper to extract grade level from class name (e.g., "Kindergarten Science" → "Kindergarten")
-  const getGradeFromClassName = (): string => {
-    if (!classRecord?.name) return 'Grade'
-    // Extract the grade part before the subject
-    const parts = classRecord.name.split(' ')
-    if (parts.length > 1) {
-      return parts.slice(0, -1).join(' ') // Everything except the last word (subject)
-    }
-    return classRecord.name
-  }
-
-  // Helper to map class grade band to challenge grade band
-  const getDefaultGradeBand = (): GradeBand => {
-    if (challenge?.grade_band) return challenge.grade_band
-    const classGrade = classRecord?.grade_band
-    if (classGrade === 'K-5') return 'K-2'
-    if (classGrade === '6-8') return '6-8'
-    if (classGrade === '9-12') return '9-12'
-    return gradeBands[2]
-  }
+  const subject = challenge?.subject ?? getClassSubject(classRecord?.name)
+  const gradeLabel = getClassGradeLabel(classRecord?.name)
+  const gradeBand: GradeBand =
+    challenge?.grade_band ??
+    getGradeBandForClass(classRecord?.name, classRecord?.grade_band)
 
   const [answerType, setAnswerType] = useState<AnswerType>(
     challenge?.answer_type ?? 'multiple_choice',
@@ -296,21 +285,21 @@ export function ChallengeForm({
               Subject
               <input
                 type="text"
-                value="Science"
+                value={subject}
                 disabled
                 name="subject"
               />
-              <input type="hidden" name="subject" value="Science" />
+              <input type="hidden" name="subject" value={subject} />
             </label>
             <label className="field-label">
               Grade
               <input
                 type="text"
-                value={getGradeFromClassName()}
+                value={gradeLabel}
                 disabled
                 name="grade"
               />
-              <input type="hidden" name="gradeBand" value={getDefaultGradeBand()} />
+              <input type="hidden" name="gradeBand" value={gradeBand} />
             </label>
           </div>
           <fieldset className="answer-type-fieldset">

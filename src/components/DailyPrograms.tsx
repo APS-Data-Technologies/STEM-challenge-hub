@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AnswerType, DailyLevel, GradeBand, Profile, Subject } from '../lib/types'
+import { getClassGradeLabel, getClassSubject, getGradeBandForClass } from '../lib/classDetails'
 import './DailyPrograms.css'
 
 interface DailyProgram {
@@ -614,34 +615,19 @@ function ProgramForm({ program, busy, onSave, onCancel, classRecord }: {
   const [hardCount, setHardCount] = useState(String(program?.hard_count ?? 0))
   const total = Number(easyCount) + Number(mediumCount) + Number(hardCount)
   
-  // Extract grade level from class name (e.g., "Kindergarten Science" → "Kindergarten")
-  const getGradeFromClassName = (): string => {
-    if (!classRecord?.name) return 'Grade'
-    // Extract the grade part before the subject
-    const parts = classRecord.name.split(' ')
-    if (parts.length > 1) {
-      return parts.slice(0, -1).join(' ') // Everything except the last word (subject)
-    }
-    return classRecord.name
-  }
-  
-  // Map class grade band to daily program grade band
-  const getDefaultGradeBand = () => {
-    if (program?.grade_band) return program.grade_band
-    const classGrade = classRecord?.grade_band
-    if (classGrade === 'K-5') return 'K-2'
-    if (classGrade === '6-8') return '6-8'
-    if (classGrade === '9-12') return '9-12'
-    return 'K-2'
-  }
+  const subject = program?.subject ?? getClassSubject(classRecord?.name)
+  const gradeLabel = getClassGradeLabel(classRecord?.name)
+  const gradeBand: GradeBand =
+    program?.grade_band ??
+    getGradeBandForClass(classRecord?.name, classRecord?.grade_band)
   
   return (
     <form className="daily-editor" onSubmit={(event) => void onSave(event)}>
       <h3>{program ? 'Edit daily plan' : 'Create a daily plan'}</h3>
       <label className="field-label">Title<input name="title" defaultValue={program?.title} maxLength={100} required /></label>
       <div className="form-grid">
-        <label className="field-label">Subject<input type="text" value="Science" disabled /><input type="hidden" name="subject" value="Science" /></label>
-        <label className="field-label">Grade<input type="text" value={getGradeFromClassName()} disabled /><input type="hidden" name="gradeBand" value={getDefaultGradeBand()} /></label>
+        <label className="field-label">Subject<input type="text" value={subject} disabled /><input type="hidden" name="subject" value={subject} /></label>
+        <label className="field-label">Grade<input type="text" value={gradeLabel} disabled /><input type="hidden" name="gradeBand" value={gradeBand} /></label>
         <label className="field-label">Number of days<input name="days" type="number" min={1} max={100} defaultValue={program?.days ?? 1} required /></label>
         <label className="field-label">Start date<input name="startDate" type="date" defaultValue={program?.start_date} required /></label>
         <label className="field-label">Daily opening time<input name="startTime" type="time" defaultValue={program?.start_time.slice(0, 5) ?? '09:00'} required /></label>
